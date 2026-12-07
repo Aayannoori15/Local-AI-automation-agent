@@ -1,6 +1,7 @@
 import os
 import ollama
 import subprocess
+from pathlib import Path
 
 
 
@@ -16,8 +17,6 @@ def run_command(cmd: str):
     return result.stdout + result.stderr
 
 
-
-
 tools = [run_command]
 
 available_functions = {
@@ -25,11 +24,7 @@ available_functions = {
 }
 
 
-
-
 current_dir = os.getcwd()
-
-
 
 
 messages = [
