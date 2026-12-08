@@ -7,7 +7,7 @@ app=FastAPI()
 def root():
     return {'status':'app running'}
 
-def enqueue(query:str=Query):
+def enqueue(query: str = Query(...)):
     job=queue.enqueue(process,query)
     return {'status':'queued','job_id':job.id}
 
