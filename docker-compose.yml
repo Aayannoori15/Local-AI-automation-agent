@@ -7,3 +7,14 @@ services:
     image:valkey/valkey
     ports:
       - 6379:6379
+  mongo-db:
+    image:mongo
+    port:
+      - 27017:27017
+    enviornment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    volumes:
+      - mongodb_data:/data/db
+volumes:
+  mongodb_data:
