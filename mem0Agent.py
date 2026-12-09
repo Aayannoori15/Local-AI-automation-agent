@@ -13,10 +13,18 @@ MEM0_CONFIG = {
         "provider": "ollama",
         "config": {"model": "gemma4:e2b", "temperature": 0},
     },
+   'graph_store': {
+    "provider": "neo4j",
+    "config": {
+        "url": "bolt://localhost:7687",
+        "username": "neo4j",
+        "password": "your_password"
+    }},
     "embedder": {                              # turns text into vectors
         "provider": "ollama",
         "config": {"model": "embeddinggemma", "embedding_dims": 768},
     },
+
     "vector_store": {                          # saves the memories on disk
         "provider": "qdrant",
         "config": {
